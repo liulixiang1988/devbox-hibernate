@@ -186,6 +186,21 @@ schtasks.exe /Query /TN "AzureDevBoxSkipHibernation" /V /FO LIST
 schtasks.exe /Run /TN "AzureDevBoxSkipHibernation"
 ```
 
+### 重新注册任务
+
+如果你修改了以下任一文件，建议重新注册一次计划任务，使任务定义同步到最新版本：
+
+- `register_devbox_skip_task.ps1`
+- `run_devbox_skip_task.ps1`
+
+重新注册方式就是在项目根目录再次执行：
+
+```powershell
+.\register_devbox_skip_task.ps1
+```
+
+这个操作会覆盖同名任务，无需先手动删除旧任务。
+
 ## 日志
 
 计划任务运行后，会在 `logs/` 目录下生成日志：

@@ -18,7 +18,19 @@ $runnerScript = Join-Path $workspace "run_devbox_skip_task.ps1"
 
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 
-$command = "pwsh.exe -NoProfile -WindowStyle Hidden -File `"$runnerScript`" -PythonArgs `"$PythonArgs`""
+$commandParts = @(
+    'pwsh.exe'
+    '-NoProfile'
+    '-WindowStyle Hidden'
+    "-File `"$runnerScript`""
+)
+
+if (-not [string]::IsNullOrWhiteSpace($PythonArgs)) {
+    $escapedPythonArgs = $PythonArgs -replace "'", "''"
+    $commandParts += "-PythonArgs '$escapedPythonArgs'"
+}
+
+$command = $commandParts -join ' '
 $startTime = (Get-Date).AddMinutes(1).ToString("HH:mm")
 
 schtasks.exe /Create /TN $TaskName /SC MINUTE /MO $IntervalMinutes /ST $startTime /TR $command /F | Out-Null
