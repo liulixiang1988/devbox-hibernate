@@ -1,0 +1,13 @@
+[project]
+name = "devbox-hibernate"
+version = "0.1.0"
+description = "Automatically skip upcoming Azure Dev Box hibernation actions on Windows"
+requires-python = ">=3.14"
+dependencies = [
+    "azure-developer-devcenter>=1.0.0",
+    "azure-identity>=1.25.2",
+    "azure-identity-broker>=1.3.0",
+    "azure-mgmt-resourcegraph>=8.0.1",
+    "pytz>=2026.1.post1",
+    "pywin32>=311",
+]
